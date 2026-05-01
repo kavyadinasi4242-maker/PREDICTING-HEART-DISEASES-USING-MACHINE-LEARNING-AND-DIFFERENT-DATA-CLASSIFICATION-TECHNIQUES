@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="card-title mb-0">
+          <i class="fas fa-chart-bar"></i> Prediction Result
+        </h4>
+        {% if username %}
+          <span class="badge bg-secondary">
+            <i class="fas fa-user"></i> {{ username }}
+          </span>
+        {% endif %}
+      </div>
+
+      <div class="card-body">
+        <div class="alert {% if prediction == 'No Disease' %}alert-success{% else %}alert-warning{% endif %}">
+          <h4><i class="fas fa-diagnoses"></i> Diagnosis: {{ prediction }}</h4>
+          <p class="mb-0">Confidence: {{ "%.2f"|format(confidence) }}%</p>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle"></i> Condition Description</h5>
+              </div>
+              <div class="card-body">
+                <p>{{ description }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-capsules"></i> Recommended Treatment</h5>
+              </div>
+              <div class="card-body">
+                <p>{{ treatment }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-4">
+            <div class="card">
+              <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-pills"></i> Medication</h5>
+              </div>
+              <div class="card-body">
+                <p>{{ medication }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card">
+              <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="fas fa-utensils"></i> Diet Recommendations</h5>
+              </div>
+              <div class="card-body">
+                <p>{{ diet }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card">
+              <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-running"></i> Lifestyle Changes</h5>
+              </div>
+              <div class="card-body">
+                <p>{{ lifestyle }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% if shap_plots %}
+        <div class="card mt-4">
+          <div class="card-header bg-info text-white">
+            <h5 class="mb-0"><i class="fas fa-chart-line"></i> Prediction Explanation (SHAP)</h5>
+          </div>
+          <div class="card-body">
+            <p class="text-muted">These plots show how each feature contributed to this prediction.</p>
+
+            <div class="row">
+              <!-- Waterfall Plot -->
+              {% if shap_plots.waterfall_plot %}
+              <div class="col-md-6 mb-4">
+                <div class="card">
+                  <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-water"></i> Feature Impact</h6>
+                  </div>
+                  <div class="card-body text-center">
+                    <img src="{{ url_for('static', filename=shap_plots.waterfall_plot) }}"
+                         alt="SHAP Waterfall Plot" class="img-fluid" style="max-height: 400px;">
+                    <p class="mt-2 small text-muted">Shows how each feature moves the prediction from base value</p>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+
+              <!-- “Force/Waterfall” (duplicate visual by request) -->
+              {% if shap_plots.waterfall_plot %}
+              <div class="col-md-6 mb-4">
+                <div class="card">
+                  <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-balance-scale"></i> Prediction Waterfall plot</h6>
+                  </div>
+                  <div class="card-body text-center">
+                    <img src="{{ url_for('static', filename=shap_plots.waterfall_plot) }}"
+                         alt="SHAP Force Plot" class="img-fluid" style="max-height: 400px;">
+                    <p class="mt-2 small text-muted">Visualizes how features push the prediction toward different outcomes</p>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Bar Plot -->
+            {% if shap_plots.bar_plot %}
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-chart-bar"></i> Feature Importance</h6>
+                  </div>
+                  <div class="card-body text-center">
+                    <img src="{{ url_for('static', filename=shap_plots.bar_plot) }}"
+                         alt="SHAP Bar Plot" class="img-fluid" style="max-height: 400px;">
+                    <p class="mt-2 small text-muted">Shows the overall impact of each feature on this prediction</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% endif %}
+
+            <div class="alert alert-info mt-3">
+              <h6><i class="fas fa-lightbulb"></i> How to interpret SHAP plots:</h6>
+              <ul class="mb-0">
+                <li><strong>Red features</strong> increase the prediction probability</li>
+                <li><strong>Blue features</strong> decrease the prediction probability</li>
+                <li><strong>Longer bars</strong> indicate stronger influence</li>
+                <li>The <strong>base value</strong> is the average prediction across all samples</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="card mt-4">
+          <div class="card-header">
+            <h5 class="mb-0"><i class="fas fa-table"></i> Input Parameters</h5>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Value</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for feature, value in features.items() %}
+                  <tr>
+                    <td><strong>{{ feature|upper }}</strong></td>
+                    <td>{{ value }}</td>
+                    <td><small class="text-muted">{{ feature_descriptions[feature] }}</small></td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="{{ url_for('predict') }}" class="btn btn-primary">
+            <i class="fas fa-redo"></i> New Prediction
+          </a>
+          <a href="{{ url_for('history') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-history"></i> View History
+          </a>
+
+          {% if history_id %}
+          <a href="{{ url_for('download_report', history_id=history_id) }}"
+             class="btn btn-success ms-2">
+            <i class="fas fa-file-download"></i> Download PDF Report
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

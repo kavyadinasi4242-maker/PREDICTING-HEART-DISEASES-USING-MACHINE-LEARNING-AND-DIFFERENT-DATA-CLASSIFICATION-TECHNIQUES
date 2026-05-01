@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0"><i class="fas fa-history"></i> Prediction History</h4>
+            </div>
+            <div class="card-body">
+                {% if predictions %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Prediction</th>
+                                <th>Confidence</th>
+                                <th>Status</th>
+                                <th>Download Report</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for prediction in predictions %}
+                            <tr>
+                                <td>{{ prediction.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>
+                                    <span class="badge {% if 'No Disease' in prediction.prediction_result %}bg-success{% else %}bg-warning{% endif %}">
+                                        {{ prediction.prediction_result }}
+                                    </span>
+                                </td>
+                                <td>{{ "%.2f"|format(prediction.confidence * 100) }}%</td>
+                                <td>
+                                    <i class="fas fa-check-circle text-success"></i> Completed
+                                </td>
+                                <td>
+    <a href="{{ url_for('download_report', history_id=prediction.id) }}" 
+       class="btn btn-sm btn-outline-primary">
+        <i class="fas fa-download"></i> PDF
+    </a>
+</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-history fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">No prediction history found.</p>
+                    <a href="{{ url_for('predict') }}" class="btn btn-primary">Make Your First Prediction</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hello", "Hi", "Hey", "Good morning", "Good afternoon", "Is anyone there?"],
+      "responses": ["Hello! I'm here to talk about heart health. How can I help you today?", "Hi there! Feel free to ask me anything about heart disease prevention or care.", "Greetings! I'm a heart health assistant. What's on your mind?"],
+      "context_set": [""]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "Goodbye", "See you later", "I have to go", "Talk to you later"],
+      "responses": ["Take care of your heart! Goodbye!", "Remember, regular check-ups are key. Bye!", "Stay heart healthy! See you next time."],
+      "context_set": [""]
+    },
+    {
+      "tag": "symptoms_inquiry",
+      "patterns": ["What are the symptoms of heart disease?", "How do I know if I have a heart problem?", "Signs of a heart issue", "Chest pain meaning", "Shortness of breath heart", "Pain in left arm"],
+      "responses": ["Common symptoms can include chest pain or discomfort, shortness of breath, pain in the neck, jaw, throat, or arms, feeling weak or dizzy, and nausea. However, symptoms can vary. It's crucial to consult a doctor for a proper diagnosis.", "Warning signs might be chest pain (angina), cold sweats, extreme fatigue, or pain that spreads to the shoulder or arm. Please don't ignore these - see a healthcare professional."],
+      "context_set": [""]
+    },
+    {
+      "tag": "risk_factors",
+      "patterns": ["Am I at risk for heart disease?", "What causes heart problems?", "Risk factors for heart attack", "High blood pressure and heart", "Does cholesterol cause heart disease?", "Family history of heart disease"],
+      "responses": ["Key risk factors include high blood pressure, high cholesterol, smoking, diabetes, obesity, an unhealthy diet, physical inactivity, and a family history of heart disease. Managing these can significantly lower your risk.", "Common risks are high BP, high LDL cholesterol, smoking, and diabetes. Age, gender, and family history also play a role. A healthy lifestyle is your best defense!"],
+      "context_set": [""]
+    },
+    {
+      "tag": "prevention_advice",
+      "patterns": ["How can I prevent heart disease?", "Tips for a healthy heart", "Best diet for heart health", "Exercise for my heart", "Lower my cholesterol naturally"],
+      "responses": ["To protect your heart: eat a balanced diet (fruits, veggies, whole grains), exercise regularly, maintain a healthy weight, avoid smoking, and manage stress. Regular health screenings are also vital!", "Great question! Focus on a low-sodium, low-saturated fat diet. Aim for 150 minutes of moderate exercise per week, and try to keep your blood pressure and cholesterol in check."],
+      "context_set": [""]
+    },
+    {
+      "tag": "emergency_situation",
+      "patterns": ["I have chest pain", "Heart attack symptoms now", "What to do in a heart attack?", "Severe shortness of breath", "I think I'm having a heart attack", "Call ambulance"],
+      "responses": ["**This sounds serious. Please stop chatting and call emergency services (like 911) immediately.** Do not drive yourself. Chew an aspirin if you are not allergic and one is available. Stay on the line with the operator.", "**This is a medical emergency. Please call for an ambulance right now.** Your immediate action is critical. While waiting, try to stay calm and rest."],
+      "context_set": [""]
+    },
+    {
+      "tag": "lifestyle_management",
+      "patterns": ["Healthy foods for heart", "Good exercises for heart", "How to quit smoking for heart", "Manage stress for heart health", "Mediterranean diet"],
+      "responses": ["For diet, focus on fruits, vegetables, lean proteins, and whole grains. For exercise, brisk walking, swimming, and cycling are excellent. Quitting smoking is one of the best things you can do for your heart!", "Managing stress through meditation, yoga, or hobbies is great for your heart. Also, limiting alcohol and getting 7-9 hours of sleep can make a big difference."],
+      "context_set": [""]
+    },
+    {
+      "tag": "post_diagnosis_support",
+      "patterns": ["I was diagnosed with heart disease", "Life after heart attack", "Recovery from heart surgery", "Taking heart medication", "Cardiac rehabilitation"],
+      "responses": ["A diagnosis can be overwhelming, but many people live full lives by following their doctor's advice. Taking medications as prescribed, attending cardiac rehab, and sticking to lifestyle changes are key steps.", "It's important to work closely with your healthcare team. Follow your treatment plan, attend all follow-up appointments, and don't hesitate to ask your doctor any questions you have."],
+      "context_set": [""]
+    },
+    {
+      "tag": "myths_clarification",
+      "patterns": ["Is heart disease only for old people?", "Can young people get heart attacks?", "Is heart disease a man's problem?", "Women don't get heart disease", "I'm thin so I'm safe from heart disease"],
+      "responses": ["That's a common myth. Heart disease can affect people of all ages, genders, and body types. While risk increases with age, lifestyle factors are significant at any stage of life.", "Heart disease is a leading cause of death for both men and women. It's not exclusive to any one group. Everyone should be proactive about their heart health."],
+      "context_set": [""]
+    },
+    {
+      "tag": "appreciation",
+      "patterns": ["Thank you", "Thanks", "That was helpful", "I appreciate it", "Good bot"],
+      "responses": ["You're welcome! Taking an interest in your heart health is a wonderful step.", "Glad I could help! Stay proactive about your health.", "Any time! Remember, I'm here for general info, but always consult a doctor for personal medical advice."],
+      "context_set": [""]
+    },
+    {
+      "tag": "noanswer",
+      "patterns": [],
+      "responses": ["I'm sorry, I'm not equipped to give personal medical advice. Please consult a healthcare professional for that.", "I didn't quite understand. Could you rephrase that? For specific health concerns, it's always best to talk to a doctor.", "My knowledge is focused on general heart health information. For diagnoses or treatment, please see a qualified medical expert."],
+      "context_set": [""]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "best_model": "XGBoost",
+  "results": {
+    "LogReg": {
+      "cv_auc_macro_ovr": 0.8821113806615379,
+      "test_acc": 0.6763925729442971,
+      "test_auc_macro_ovr": 0.8879469698270677
+    },
+    "RandomForest": {
+      "cv_auc_macro_ovr": 0.9442037841699111,
+      "test_acc": 0.8222811671087533,
+      "test_auc_macro_ovr": 0.9562350909012988
+    },
+    "GradBoost": {
+      "cv_auc_macro_ovr": 0.9447464549226018,
+      "test_acc": 0.8275862068965517,
+      "test_auc_macro_ovr": 0.9544523178994655
+    },
+    "KNN": {
+      "cv_auc_macro_ovr": 0.7388665200183748,
+      "test_acc": 0.6578249336870027,
+      "test_auc_macro_ovr": 0.8057406392753936
+    },
+    "DecisionTree": {
+      "cv_auc_macro_ovr": 0.8486622308274517,
+      "test_acc": 0.7029177718832891,
+      "test_auc_macro_ovr": 0.845633678983242
+    },
+    "XGBoost": {
+      "cv_auc_macro_ovr": 0.944943098823129,
+      "test_acc": 0.7957559681697612,
+      "test_auc_macro_ovr": 0.9568835510035841
+    }
+  },
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "test_accuracy": 0.7957559681697612,
+  "test_auc_macro_ovr": 0.9568835510035841,
+  "artifacts": {
+    "model_out": "best_model.pkl",
+    "performance_bars": "performance_bars.png",
+    "confusion_matrix": "confusion_matrix.png",
+    "roc_plot": "roc_plot.png"
+  }
+}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0"><i class="fas fa-stethoscope"></i> Heart Disease Prediction</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        {% for feature in features %}
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ feature }}" class="form-label">
+                                {{ feature|upper }}
+                                <small class="text-muted"> - {{ descriptions[feature] }}</small>
+                            </label>
+                            {% if feature in ['Sex_male', 'currentSmoker', 'BPMeds', 'prevalentStroke', 'prevalentHyp', 
+                'diabetes'] %}
+                                <select class="form-control" id="{{ feature }}" name="{{ feature }}" required>
+                                    <option value="">Select {{ feature }}</option>
+                                    {% if feature == 'Sex_male' %}
+                                        <option value="1">Male</option>
+                                        <option value="0">Female</option>
+                                    {% elif feature in ['currentSmoker','BPMeds','prevalentStroke','prevalentHyp','diabetes' ] %}
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    {% endif %}
+                                </select>
+                            {% else %}
+                                <input type="number" class="form-control" id="{{ feature }}" name="{{ feature }}" 
+                                       step="any" required>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">
+                        <i class="fas fa-calculator"></i> Predict Heart Disease
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
